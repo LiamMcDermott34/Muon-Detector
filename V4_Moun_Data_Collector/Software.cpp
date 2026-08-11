@@ -272,7 +272,7 @@ void saveAndUploadData(DateTime t, unsigned long d1, unsigned long d2, unsigned 
 
 void pushToGitHub(String filename, String newDataLine) {
   HTTPClient http;
-  String url = "https://api.github.com/repos/" + String(GITHUB_OWNER) + "/" + String(GITHUB_REPO) + "/contents/" + filename;
+  String url = "https://api.github.com/repos/" + String(GITHUB_OWNER) + "/" + String(GITHUB_REPO) + "/contents/Moun_Data/" + filename;
 
   http.begin(secureClient, url);
   http.addHeader("Authorization", "Bearer " + String(GITHUB_TOKEN));
