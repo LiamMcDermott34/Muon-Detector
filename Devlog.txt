@@ -1,4 +1,4 @@
-Initial Geiger Counter Development 
+INITIAL GEIGER COUNTER DEVELOPMENT 
 Date: July 12, 2026
 
 The goal of today was to build and test an Arduino-based Geiger counter that can reliably measure ionizing radiation. This project is part of a larger interest in learning more about radiation and eventually using the detector to measure different types of materials and minerals. I ordered a Arduino Geiger counter module and I successfully assembled and connected to an Arduino Uno. I developed an Arduino program that records each pulse detected by the Geiger counter. The program displays the counts per minute (CPM) throughout the test while also running continuously for one hour. At the end of the hour, it reports the total counts collected during the test, allowing the results to be converted into counts per hour (CPH). 
@@ -21,7 +21,7 @@ I expect the first trial to provide a stable background radiation measurement. T
 
 
 
-Dual Geiger Counter Assembly Preparation 
+DUAL GEIGER COUNTER ASSEMBLY PREPARATION 
 Date: July 19, 2026
 
 The previous phase of testing was successful. The Geiger counter consistently measured background radiation over one-hour trials, producing stable counts per hour across repeated tests. This confirmed that the detector and Arduino program were operating reliably and provided confidence to continue developing the project.
@@ -34,7 +34,7 @@ The successful background radiation testing, arrival of the new hardware, and co
 
 
 
-Successful Construction of the Muon Detector 
+SUCCESSFUL CONSTRUCTION OF THE MUON DETECTOR 
 Date: July 20, 2026
 
 Today I assembled the complete dual-detector system. The second Geiger counter was wired to the Arduino Uno alongside the original detector, with each detector connected to its own interrupt pin to ensure that every radiation pulse could be recorded reliably. I also connected the SD card module using the SPI interface so that experimental data could be stored directly onto a microSD card for later analysis.
@@ -47,7 +47,7 @@ With these milestones completed, I have successfully built a working prototype m
 
 
 
-Muon Density Measurement Concept and Detector Construction
+MUON DENSITY MEASUREMENT CONCEPT AND DETECTOR CONSTRUCTION
 Date: July 21, 2026
 
 After successfully creating a working dual Geiger counter system, I began expanding the purpose of the project from simply detecting radiation into using cosmic ray muons as a method of measuring the density of materials. The idea is based on the fact that muons are high-energy particles that constantly pass through Earth from cosmic rays. When muons travel through denser materials, some are absorbed or scattered, meaning that the number of muons detected after passing through an object can provide information about the object's density.
@@ -76,7 +76,7 @@ If the concrete absorbs or scatters some muons, the number of detected assumed m
 
 
 
-Muon Detector Mechanical Design, Wiring, and Software Development
+MUON DETECTOR MECHANICAL DESIGN, WIRING, AND SOFTWARE DEVELOPMENT
 Date: July 22, 2026
 
 Today I focused on transforming the dual Geiger counter system into a complete muon detector capable of performing long-duration experiments. The main goals were designing the physical structure, completing the wiring, and developing the software required for autonomous operation.
@@ -134,3 +134,33 @@ So, What's Next?
 I still want to focus on muon detection, but I'm going to shift the project toward studying muons over a much longer period of time.
 
 I plan to build a detector that can stay plugged in and collect data continuously for months. It will record the exact time of each detected muon, along with atmospheric pressure. I will then compare this data with publicly available information, such as my city's daily temperature and humidity, as well as solar flare activity on the days the data was collected. By analyzing the data over an extended period, I hope to identify any patterns or relationships between muon detection rates and environmental conditions.
+
+
+
+SWITCHING THINGS UP: UPGRADING TO THE ESP32 AND UPGRADING HARDWARE
+Date: August 1, 2026
+
+After deciding to pivot this project toward a long-term environmental study, I quickly realized the Arduino Uno wasn't going to cut it. Storing months of continuous data on a local SD card would be risky and difficult to monitor without physically interacting with the device. I needed a microcontroller that could connect to the internet, which led me to the ESP32.
+
+However to convert my old version, into a long-term, durable, and professional moun detector it need some upgrades:
+
+Here is what I added:
+
+A Real-Time Clock (RTC): This way the device can know what time it is even if the internet goes out. 
+
+A Bigger LCD Screen: I got a new LCD screen that uses less pins, and is bigger about double the size of the old one, this way it can display more information at once.
+
+An ESP32: It can connect to the wifi as stated earlier.
+
+I also redesigned most of the CAD files to make a more permeated and sturdy casing for my detector, it even uses screws to make sure this thing will last, all the photos, are in the photos folder in V4.
+
+
+
+REFINING THE CODE AND TIGHTENING THE VARIABLES
+Date: August 2, 2026
+
+With the hardware finalized, I quickly programmed the ESP32. I successfully set up the scripts to transmit data packets in intervals of 5 minutes, I don't remember if I have already wen over this or not the 5 minute windows are used to limit the amount of data size while still have precision.
+
+The software now does exactly what it needs to do and nothing more: it listens for simultaneous clicks on the Geiger counters, records the data, and pushes that timestamp directly to the web and SD card.
+
+The detector is now officially online and running its first long-term data collection phase! I am sure there will be bugs so i will report back when they arise.
