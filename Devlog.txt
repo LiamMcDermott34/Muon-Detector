@@ -164,3 +164,19 @@ With the hardware finalized, I quickly programmed the ESP32. I successfully set 
 The software now does exactly what it needs to do and nothing more: it listens for simultaneous clicks on the Geiger counters, records the data, and pushes that timestamp directly to the web and SD card.
 
 The detector is now officially online and running its first long-term data collection phase! I am sure there will be bugs so i will report back when they arise.
+
+
+WEATHER STATION!
+Date: August 9, 2026
+
+After a quick vacation I am back to working on this project!
+
+The last thing I did was set up Version 4 of my moun detector, but that is now only half of this project, the other half comparing said data to weather variables.
+
+So today, I setup a second esp32 to do this, my second esp32 does:
+
+1. Records the pressure of the room using a BMP390, while not 100% the same pressure as outside it is very close.
+2. Connects to openweathermap.org's api and records the humidity, temperature, and pressure of my city.
+3. Every 5 minutes checks the variables I just listed and send that data to github.
+
+This was a very easy build, and now it is time to let it run and see if there are bugs.
